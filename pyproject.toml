@@ -1,0 +1,27 @@
+[project]
+name = "vnstock-ingestion"
+version = "0.1.0"
+description = "Ingest Vietnam stock market data from vnstock into PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "sqlalchemy>=2.0.0",
+  "psycopg[binary]>=3.2.0",
+  "pandas>=2.2.0",
+  "vnstock>=3.2.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  "tenacity>=9.0.0",
+  "python-dotenv>=1.0.1",
+  "typer>=0.12.0",
+]
+
+[project.scripts]
+vnstock-ingest = "vnstock_ingestion.cli:app"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
