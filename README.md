@@ -9,6 +9,20 @@ A small data platform starter for ingesting vnstock market data into PostgreSQL.
 - upserts one symbol at a time into PostgreSQL
 - defaults to a VN30-style symbol universe
 
+## Quick start
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cp .env.example .env      # then edit the POSTGRES_* values
+uv sync                   # install dependencies
+uv run vnstock-ingest check-db
+uv run vnstock-ingest ingest --years 10
+```
+
+`ingest` creates the schema if needed, so `init-db` is only required if you want
+to set the table up ahead of time. Pass `--symbols FPT,HPG,VCB` to ingest a
+specific list instead of the default VN30 universe.
+
 ## Setup
 ```bash
 cd vnstock_ingestion
